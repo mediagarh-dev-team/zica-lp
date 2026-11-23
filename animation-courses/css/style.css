@@ -2819,3 +2819,101 @@ body {
     transition: none;
   }
 }
+
+/* ============================================================
+   FLOATING CALL & WHATSAPP BUTTONS
+   ============================================================ */
+.floating-contact-btns {
+  position: fixed;
+  bottom: 28px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.float-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.float-btn:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+}
+
+/* Call button — brand orange */
+.float-call {
+  background: var(--primary-orange);
+  color: #fff;
+}
+
+/* WhatsApp button — WhatsApp green */
+.float-whatsapp {
+  background: #25d366;
+  color: #fff;
+  position: relative;
+}
+
+/* Pulse ring on WhatsApp */
+.float-whatsapp::after {
+  content: '';
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid #25d366;
+  animation: float-pulse 2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes float-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+/* Responsive — slightly smaller on mobile */
+@media (max-width: 576px) {
+  .floating-contact-btns {
+    bottom: 20px;
+    right: 16px;
+    gap: 10px;
+  }
+
+  .float-btn {
+    width: 46px;
+    height: 46px;
+  }
+
+  .float-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .float-whatsapp::after {
+    width: 46px;
+    height: 46px;
+  }
+}
